@@ -10,5 +10,5 @@
     <color name="purple">#7E49FF</color>
     <color name="red">#C70505</color>
     <color name="dark_purple">#381F74</color>
-    <color name="trans">#00000000 </color>.
+    <color name="transparent">#00000000 </color>.
 </resources>
