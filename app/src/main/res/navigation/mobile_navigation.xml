@@ -18,12 +18,6 @@
         android:label="@string/menu_gallery"
         tools:layout="@layout/fragment_profile" />
 
-    <activity
-        android:id="@+id/nav_holidays"
-        android:name="com.example.comp2000cw1.HolidaysActivity"
-        android:label="Holiday"
-        tools:layout="@layout/activity_holidays"
-        />
 
 
     <fragment
