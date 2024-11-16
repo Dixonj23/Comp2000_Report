@@ -1,12 +1,17 @@
 package com.example.comp2000cw1;
 
+import android.app.FragmentManager;
+import android.app.FragmentTransaction;
+import android.content.Intent;
 import android.os.Bundle;
+import android.util.Log;
 import android.view.Menu;
+import android.widget.Button;
 
+import com.example.comp2000cw1.ui.holiday.HolidaysFragment;
 import com.google.android.material.bottomnavigation.BottomNavigationView;
 import com.google.android.material.navigation.NavigationView;
 
-import androidx.appcompat.app.ActionBarDrawerToggle;
 import androidx.appcompat.widget.Toolbar;
 import androidx.navigation.NavController;
 import androidx.navigation.Navigation;
@@ -17,20 +22,24 @@ import androidx.appcompat.app.AppCompatActivity;
 
 import com.example.comp2000cw1.databinding.ActivityHomescreenBinding;
 
-import java.util.Arrays;
-import java.util.HashSet;
-import java.util.Set;
+import java.util.Objects;
 
 public class HomescreenActivity extends AppCompatActivity {
 
     private AppBarConfiguration appBarConfiguration;
-    private ActivityHomescreenBinding binding;
     private Toolbar toolbar;
+    public String Role = LoginActivity.Role;
+    Button summaryButton;
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
-        setContentView(R.layout.activity_homescreen);
+
+
+        com.example.comp2000cw1.databinding.ActivityHomescreenBinding binding = ActivityHomescreenBinding.inflate(getLayoutInflater());
+        setContentView(binding.getRoot());
+
+        summaryButton = findViewById(R.id.summaryButton);
 
         toolbar = findViewById(R.id.toolbar);
         setSupportActionBar(toolbar);
@@ -41,11 +50,8 @@ public class HomescreenActivity extends AppCompatActivity {
 
         NavController navController = Navigation.findNavController(this, R.id.nav_host_fragment_content_homescreen);
 
-        // Setup ActionBar with NavController
-        Set<Integer> topLevelDestinations = new HashSet<>(Arrays.asList(
-                R.id.nav_home, R.id.nav_profile, R.id.nav_settings
-        ));
-        appBarConfiguration = new AppBarConfiguration.Builder(topLevelDestinations)
+        appBarConfiguration = new AppBarConfiguration.Builder(
+                R.id.nav_home, R.id.nav_profile, R.id.nav_settings)
                 .setOpenableLayout(drawerLayout)
                 .build();
 
@@ -54,11 +60,23 @@ public class HomescreenActivity extends AppCompatActivity {
         // Setup Navigation Drawer
         NavigationView navigationView = findViewById(R.id.nav_view);
         NavigationUI.setupWithNavController(navigationView, navController);
+        var menu = navigationView.getMenu();
 
         // Setup Bottom Navigation
         BottomNavigationView bottomNavigationView = findViewById(R.id.bottom_navigation);
         NavigationUI.setupWithNavController(bottomNavigationView, navController);
+
+        summaryButton.setOnClickListener(view ->{
+            navController.navigate(R.id.nav_holidays);
+
+        });
+
+
+        menu.findItem(R.id.nav_leave).setVisible(Objects.equals(Role, "admin"));
+        menu.findItem(R.id.nav_manage).setVisible(Objects.equals(Role, "admin"));
     }
+
+
 
     public void setToolbarTitle(String title) {
         toolbar.setTitle(title);
@@ -68,4 +86,5 @@ public class HomescreenActivity extends AppCompatActivity {
     public boolean onSupportNavigateUp() {
         NavController navController = Navigation.findNavController(this, R.id.nav_host_fragment_content_homescreen);
         return NavigationUI.navigateUp(navController, appBarConfiguration) || super.onSupportNavigateUp();
-    }}
+    }
+}

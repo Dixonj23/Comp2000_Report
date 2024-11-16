@@ -1,13 +1,139 @@
-<resources>
-    <string name="app_name">Comp2000 CW1</string>
-    <string name="navigation_drawer_open">Open navigation drawer</string>
-    <string name="navigation_drawer_close">Close navigation drawer</string>
-    <string name="nav_header_title">Android Studio</string>
-    <string name="nav_header_subtitle">android.studio@android.com</string>
+<resources xmlns:tools="http://schemas.android.com/tools">
+    <string name="app_name">Comp2000 Report</string>
+    <string name="navigation_drawer_open" tools:keep="@string/navigation_drawer_open">Open navigation drawer</string>
+    <string name="navigation_drawer_close" tools:keep="@string/navigation_drawer_close">Close navigation drawer</string>
+    <string name="nav_header_title" tools:keep="@string/nav_header_title">Android Studio</string>
+    <string name="nav_header_subtitle" tools:keep="@string/nav_header_subtitle">android.studio@android.com</string>
     <string name="nav_header_desc">Navigation header</string>
-    <string name="action_settings">Settings</string>
+    <string name="action_settings" tools:keep="@string/action_settings">Settings</string>
 
-    <string name="menu_home">Home</string>
-    <string name="menu_gallery">Gallery</string>
-    <string name="menu_slideshow">Slideshow</string>
+    <string name="menu_home" tools:keep="@string/menu_home">Home</string>
+    <string name="menu_gallery" tools:keep="@string/menu_gallery">Gallery</string>
+    <string name="menu_slideshow" tools:keep="@string/menu_slideshow">Slideshow</string>
+    <string name="login">Login</string>
+    <string name="username">Username</string>
+    <string name="password">Password</string>
+    <string name="logincaps">Login</string>
+    <string name="not_yet_registered_signup_now">Not yet registered? SignUp Now</string>
+    <string name="info">Info</string>
+    <string name="holiday_summary">Holiday Summary</string>
+    <string name="job_title">Job Title:</string>
+    <string name="lecturer">Lecturer</string>
+    <string name="department">Department:</string>
+    <string name="computing">Computing</string>
+    <string name="remaining_holiday">Remaining Holiday:</string>
+    <string name="_15_days">15 days</string>
+    <string name="notifications">Notifications</string>
+    <string name="avatar_of_sender">Avatar of sender</string>
+    <string name="see_more">See More</string>
+    <string name="symbol_for_schedule_notifications">Symbol for schedule notifications</string>
+    <string name="dashboard">Dashboard</string>
+    <string name="holidays">Holidays</string>
+    <string name="calendar">Calendar</string>
+    <string name="settings">Settings</string>
+    <string name="home">Home</string>
+    <string name="profile">Profile</string>
+    <string name="sign_out">Sign Out</string>
+    <string name="avatar_image">Avatar Image</string>
+    <string name="employee_name">Employee Name</string>
+    <!-- TODO: Remove or change this placeholder text -->
+    <string name="hello_blank_fragment">Hello blank fragment</string>
+    <!-- Strings used for fragments for navigation -->
+    <string name="first_fragment_label">First Fragment</string>
+    <string name="second_fragment_label">Second Fragment</string>
+    <string name="next">Next</string>
+    <string name="previous">Previous</string>
+
+    <string name="lorem_ipsum">
+        Lorem ipsum dolor sit amet, consectetur adipiscing elit. Nam in scelerisque sem. Mauris
+        volutpat, dolor id interdum ullamcorper, risus dolor egestas lectus, sit amet mattis purus
+        dui nec risus. Maecenas non sodales nisi, vel dictum dolor. Class aptent taciti sociosqu ad
+        litora torquent per conubia nostra, per inceptos himenaeos. Suspendisse blandit eleifend
+        diam, vel rutrum tellus vulputate quis. Aliquam eget libero aliquet, imperdiet nisl a,
+        ornare ex. Sed rhoncus est ut libero porta lobortis. Fusce in dictum tellus.\n\n
+        Suspendisse interdum ornare ante. Aliquam nec cursus lorem. Morbi id magna felis. Vivamus
+        egestas, est a condimentum egestas, turpis nisl iaculis ipsum, in dictum tellus dolor sed
+        neque. Morbi tellus erat, dapibus ut sem a, iaculis tincidunt dui. Interdum et malesuada
+        fames ac ante ipsum primis in faucibus. Curabitur et eros porttitor, ultricies urna vitae,
+        molestie nibh. Phasellus at commodo eros, non aliquet metus. Sed maximus nisl nec dolor
+        bibendum, vel congue leo egestas.\n\n
+        Sed interdum tortor nibh, in sagittis risus mollis quis. Curabitur mi odio, condimentum sit
+        amet auctor at, mollis non turpis. Nullam pretium libero vestibulum, finibus orci vel,
+        molestie quam. Fusce blandit tincidunt nulla, quis sollicitudin libero facilisis et. Integer
+        interdum nunc ligula, et fermentum metus hendrerit id. Vestibulum lectus felis, dictum at
+        lacinia sit amet, tristique id quam. Cras eu consequat dui. Suspendisse sodales nunc ligula,
+        in lobortis sem porta sed. Integer id ultrices magna, in luctus elit. Sed a pellentesque
+        est.\n\n
+        Aenean nunc velit, lacinia sed dolor sed, ultrices viverra nulla. Etiam a venenatis nibh.
+        Morbi laoreet, tortor sed facilisis varius, nibh orci rhoncus nulla, id elementum leo dui
+        non lorem. Nam mollis ipsum quis auctor varius. Quisque elementum eu libero sed commodo. In
+        eros nisl, imperdiet vel imperdiet et, scelerisque a mauris. Pellentesque varius ex nunc,
+        quis imperdiet eros placerat ac. Duis finibus orci et est auctor tincidunt. Sed non viverra
+        ipsum. Nunc quis augue egestas, cursus lorem at, molestie sem. Morbi a consectetur ipsum, a
+        placerat diam. Etiam vulputate dignissim convallis. Integer faucibus mauris sit amet finibus
+        convallis.\n\n
+        Phasellus in aliquet mi. Pellentesque habitant morbi tristique senectus et netus et
+        malesuada fames ac turpis egestas. In volutpat arcu ut felis sagittis, in finibus massa
+        gravida. Pellentesque id tellus orci. Integer dictum, lorem sed efficitur ullamcorper,
+        libero justo consectetur ipsum, in mollis nisl ex sed nisl. Donec maximus ullamcorper
+        sodales. Praesent bibendum rhoncus tellus nec feugiat. In a ornare nulla. Donec rhoncus
+        libero vel nunc consequat, quis tincidunt nisl eleifend. Cras bibendum enim a justo luctus
+        vestibulum. Fusce dictum libero quis erat maximus, vitae volutpat diam dignissim.
+    </string>
+    <string name="title_activity_holidays">HolidaysActivity</string>
+    <string name="holiday">Holiday</string>
+    <string name="request_holiday">Request Holiday</string>
+    <string name="_28_days">28 Days</string>
+    <string name="holiday_allowance">Holiday Allowance:</string>
+    <string name="awaiting_approval">Awaiting Approval</string>
+    <string name="history">History</string>
+    <string name="pending_icon">Pending Icon</string>
+    <string name="approved">Approved</string>
+    <string name="denied">Denied</string>
+    <!-- Preference Titles -->
+    <string name="messages_header">Messages</string>
+    <string name="sync_header">Sync</string>
+
+    <!-- Messages Preferences -->
+    <string name="signature_title">Your signature</string>
+    <string name="reply_title">Default reply action</string>
+
+    <!-- Sync Preferences -->
+    <string name="sync_title">Sync email periodically</string>
+    <string name="attachment_title">Download incoming attachments</string>
+    <string name="attachment_summary_on">Automatically download attachments for incoming emails
+    </string>
+    <string name="attachment_summary_off">Only download attachments when manually requested</string>
+    <string name="request">Request</string>
+    <string name="monday_21_oct">Monday, 21 Oct</string>
+    <string name="end_date">End Date</string>
+    <string name="start_date">Start Date</string>
+    <string name="saturday_12_oct">Saturday, 12 Oct</string>
+    <string name="_19_days">19 Days</string>
+    <string name="remaining_allowance">Remaining Allowance</string>
+    <string name="cancel">Cancel</string>
+    <string name="cont">Continue</string>
+    <string name="clashes">Clashes</string>
+    <string name="holidays_key">Holidays Key</string>
+    <string name="start_date_key">Start Date Key</string>
+    <string name="end_date_key">End Date Key</string>
+    <string name="clashes_key">Clashes Key</string>
+    <string name="_12_10_24">12/10/24</string>
+    <string name="_21_11_24">21/11/24</string>
+    <string name="_9_days">9 Days</string>
+    <string name="time_off">Time Off:</string>
+    <string name="additional_information">Additional Information</string>
+    <string name="optional_space_for_further_clarification">Optional space for further clarification</string>
+    <string name="finish">Finish</string>
+    <string name="back">Back</string>
+    <string name="acknowledgement">I acknowledge that this request may take between 1-3 business days to be approved by administration</string>
+    <string name="time_of_request">Time of Request</string>
+    <string name="status">Status:</string>
+    <string name="admin">Admin</string>
+    <string name="admin_name">Admin Name</string>
+    <string name="notify_me_on_status_change">Notify me on status change</string>
+    <string name="remind_me_of_holiday_start">Remind me of holiday start</string>
+    <string name="edit_request">Edit Request</string>
+    <string name="leave">Leave</string>
+    <string name="management">Management</string>
 </resources>

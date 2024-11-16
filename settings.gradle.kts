@@ -19,5 +19,5 @@ dependencyResolutionManagement {
     }
 }
 
-rootProject.name = "Comp2000 CW1"
+rootProject.name = "Comp2000 Report"
 include(":app")
