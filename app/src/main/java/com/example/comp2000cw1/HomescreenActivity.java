@@ -1,14 +1,8 @@
 package com.example.comp2000cw1;
 
-import android.app.FragmentManager;
-import android.app.FragmentTransaction;
-import android.content.Intent;
 import android.os.Bundle;
-import android.util.Log;
-import android.view.Menu;
 import android.widget.Button;
 
-import com.example.comp2000cw1.ui.holiday.HolidaysFragment;
 import com.google.android.material.bottomnavigation.BottomNavigationView;
 import com.google.android.material.navigation.NavigationView;
 

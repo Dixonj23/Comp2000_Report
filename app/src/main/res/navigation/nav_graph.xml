@@ -12,7 +12,11 @@
             app:destination="@id/nav_holidays" />
     </fragment>
 
-
+    <fragment
+        android:id="@+id/nav_manage"
+        android:name="com.example.comp2000cw1.ui.employee.EmployeeFragment"
+        android:label="Management"
+        />
 
     <fragment
         android:id="@+id/nav_profile"

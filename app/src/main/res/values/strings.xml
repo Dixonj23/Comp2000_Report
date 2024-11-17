@@ -131,9 +131,15 @@
     <string name="status">Status:</string>
     <string name="admin">Admin</string>
     <string name="admin_name">Admin Name</string>
+    <string name="user_name">User Name</string>
     <string name="notify_me_on_status_change">Notify me on status change</string>
     <string name="remind_me_of_holiday_start">Remind me of holiday start</string>
     <string name="edit_request">Edit Request</string>
     <string name="leave">Leave</string>
     <string name="management">Management</string>
+    <string name="edit_profile_image">Edit Profile Image</string>
+    <string name="salary_amount">£ SALARY AMOUNT</string>
+    <string name="salary">Salary:</string>
+    <string name="contact_info">Contact Info</string>
+    <string name="more">More</string>
 </resources>
