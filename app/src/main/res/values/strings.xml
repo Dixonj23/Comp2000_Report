@@ -126,7 +126,7 @@
     <string name="optional_space_for_further_clarification">Optional space for further clarification</string>
     <string name="finish">Finish</string>
     <string name="back">Back</string>
-    <string name="acknowledgement">I acknowledge that this request may take between 1-3 business days to be approved by administration</string>
+    <string name="acknowledgement">I acknowledge that this request may take between 1–3 business days to be approved by administration</string>
     <string name="time_of_request">Time of Request</string>
     <string name="status">Status:</string>
     <string name="admin">Admin</string>
@@ -142,4 +142,14 @@
     <string name="salary">Salary:</string>
     <string name="contact_info">Contact Info</string>
     <string name="more">More</string>
+    <string name="phone_number">Phone Number</string>
+    <string name="value">Value</string>
+    <string name="address">Address</string>
+    <string name="line_1">Line 1</string>
+    <string name="line_2">Line 2</string>
+    <string name="zip_postal_code">Zip / Postal Code</string>
+    <string name="emergency_contact">Emergency Contact</string>
+    <string name="name">Name</string>
+    <string name="relation">Relation</string>
+    <string name="edit_profile_image_button">Edit Profile Image Button</string>
 </resources>

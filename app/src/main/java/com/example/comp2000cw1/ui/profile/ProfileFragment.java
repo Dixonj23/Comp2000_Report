@@ -39,7 +39,11 @@ public class ProfileFragment extends Fragment {
 
         // Access the LinearLayout and Button
         LinearLayout linearLayout = view.findViewById(R.id.contact_details);
+        LinearLayout linearLayout2 = view.findViewById(R.id.address_details);
+        LinearLayout linearLayout3 = view.findViewById(R.id.emergency_details);
         ImageButton toggleButton = view.findViewById(R.id.more1);
+        ImageButton toggleButton2 = view.findViewById(R.id.more2);
+        ImageButton toggleButton3 = view.findViewById(R.id.more3);
 
 
         toggleButton.setOnClickListener(arg0 -> {
@@ -51,6 +55,32 @@ public class ProfileFragment extends Fragment {
             } else {
                 linearLayout.setVisibility(View.VISIBLE);
                 toggleButton.setImageResource(R.drawable.baseline_arrow_downward_24);
+            }
+
+        });
+
+        toggleButton2.setOnClickListener(arg0 -> {
+
+            if (linearLayout2.getVisibility() == View.VISIBLE) {
+                linearLayout2.setVisibility(View.GONE);
+                toggleButton2.setImageResource(R.drawable.baseline_arrow_upward_24);
+
+            } else {
+                linearLayout2.setVisibility(View.VISIBLE);
+                toggleButton2.setImageResource(R.drawable.baseline_arrow_downward_24);
+            }
+
+        });
+
+        toggleButton3.setOnClickListener(arg0 -> {
+
+            if (linearLayout3.getVisibility() == View.VISIBLE) {
+                linearLayout3.setVisibility(View.GONE);
+                toggleButton3.setImageResource(R.drawable.baseline_arrow_upward_24);
+
+            } else {
+                linearLayout3.setVisibility(View.VISIBLE);
+                toggleButton3.setImageResource(R.drawable.baseline_arrow_downward_24);
             }
 
         });

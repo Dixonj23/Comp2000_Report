@@ -60,10 +60,7 @@ public class HomescreenActivity extends AppCompatActivity {
         BottomNavigationView bottomNavigationView = findViewById(R.id.bottom_navigation);
         NavigationUI.setupWithNavController(bottomNavigationView, navController);
 
-        summaryButton.setOnClickListener(view ->{
-            navController.navigate(R.id.nav_holidays);
-
-        });
+        summaryButton.setOnClickListener(view -> navController.navigate(R.id.nav_holidays));
 
 
         menu.findItem(R.id.nav_leave).setVisible(Objects.equals(Role, "admin"));
