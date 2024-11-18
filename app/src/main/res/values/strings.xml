@@ -152,4 +152,10 @@
     <string name="name">Name</string>
     <string name="relation">Relation</string>
     <string name="edit_profile_image_button">Edit Profile Image Button</string>
+    <string name="profile_image">Profile Image</string>
+    <string name="edit_profile">Edit Profile</string>
+    <string name="notifications_icon">Notifications Icon</string>
+    <string name="dark_mode">Dark Mode</string>
+    <string name="security_amp_privacy"><![CDATA[Security & Privacy]]></string>
+    <string name="send_us_a_message">Send us a message</string>
 </resources>

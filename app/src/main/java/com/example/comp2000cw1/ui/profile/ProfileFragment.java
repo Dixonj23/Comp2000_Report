@@ -11,7 +11,6 @@ import androidx.annotation.Nullable;
 import androidx.annotation.NonNull;
 import androidx.fragment.app.Fragment;
 
-import com.example.comp2000cw1.HomescreenActivity;
 import com.example.comp2000cw1.R;
 
 public class ProfileFragment extends Fragment {
@@ -22,14 +21,6 @@ public class ProfileFragment extends Fragment {
         return inflater.inflate(R.layout.fragment_profile, container, false);
     }
 
-    @Override
-    public void onResume() {
-        super.onResume();
-        // Set the title in the toolbar when this fragment is visible
-        if (getActivity() != null) {
-            ((HomescreenActivity) getActivity()).setToolbarTitle("Profile");
-        }
-    }
 
 
 
