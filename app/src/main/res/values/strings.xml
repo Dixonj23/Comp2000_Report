@@ -158,4 +158,5 @@
     <string name="dark_mode">Dark Mode</string>
     <string name="security_amp_privacy"><![CDATA[Security & Privacy]]></string>
     <string name="send_us_a_message">Send us a message</string>
+    <string name="title_activity_employee">EmployeeActivity</string>
 </resources>
