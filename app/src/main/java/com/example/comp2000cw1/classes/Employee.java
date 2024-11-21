@@ -1,4 +1,4 @@
-package com.example.comp2000cw1.ui.employee;
+package com.example.comp2000cw1.classes;
 
 public class Employee {
         int imageResId;  // Image resource ID

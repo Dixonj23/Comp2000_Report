@@ -2,6 +2,7 @@
 <manifest xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:tools="http://schemas.android.com/tools" >
 
+    <uses-permission android:name="android.permission.POST_NOTIFICATIONS"/>
     <application
         android:allowBackup="true"
         android:dataExtractionRules="@xml/data_extraction_rules"
@@ -12,17 +13,6 @@
         android:supportsRtl="true"
         android:theme="@style/Theme.Comp2000CW1"
         tools:targetApi="31" >
-        <activity
-            android:name=".ui.employee.testActivity"
-            android:exported="false" />
-        <activity
-            android:name=".EmployeeActivity"
-            android:exported="false" />
-        <activity
-            android:name=".ui.employee.EmployeeActivity"
-            android:exported="false"
-            android:label="@string/title_activity_employee"
-            android:theme="@style/Theme.Comp2000CW1" />
         <activity
             android:name=".RequestActivity"
             android:exported="false" />

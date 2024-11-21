@@ -11,6 +11,8 @@ import android.view.View;
 import android.view.ViewGroup;
 
 import com.example.comp2000cw1.R;
+import com.example.comp2000cw1.classes.Employee;
+import com.example.comp2000cw1.classes.RecyclerAdapter;
 
 import java.util.ArrayList;
 import java.util.List;
