@@ -43,11 +43,14 @@ public class LoginActivity extends AppCompatActivity {
 
             if (enteredUsername.equals("user") && enteredPassword.equals("1234")) {
                 Role = "user";
+                NotificationHelper.showNotification(LoginActivity.this, "Employee Login", "Success");
                 Toast.makeText(LoginActivity.this, "Login Successful!", Toast.LENGTH_SHORT).show();
             } else if (enteredUsername.equals("admin") && enteredPassword.equals("1234")) {
                 Role = "admin";
+                NotificationHelper.showNotification(LoginActivity.this, "Admin Login", "Success");
                 Toast.makeText(LoginActivity.this, "Login Successful!", Toast.LENGTH_SHORT).show();
             } else {
+                NotificationHelper.showNotification(LoginActivity.this, "Failed Login Attempt", "Please try again");
                 Toast.makeText(LoginActivity.this, "Login Failed!", Toast.LENGTH_SHORT).show();
                 return; // Exit the method if login fails
             }
@@ -63,6 +66,7 @@ public class LoginActivity extends AppCompatActivity {
     private final ActivityResultLauncher<String> requestPermissionLauncher =
             registerForActivityResult(new ActivityResultContracts.RequestPermission(), isGranted -> {
                 if (!isGranted) {
+                    Toast.makeText(LoginActivity.this, "Notifications Disabled", Toast.LENGTH_SHORT).show();
                     // Notify user about permission denial
                 }
             });
