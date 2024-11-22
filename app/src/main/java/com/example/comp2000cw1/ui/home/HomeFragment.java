@@ -8,20 +8,44 @@ import android.view.ViewGroup;
 import androidx.annotation.NonNull;
 import androidx.annotation.Nullable;
 import androidx.fragment.app.Fragment;
+import androidx.recyclerview.widget.LinearLayoutManager;
+import androidx.recyclerview.widget.RecyclerView;
 
 import com.example.comp2000cw1.HomescreenActivity;
 import com.example.comp2000cw1.R;
+import com.example.comp2000cw1.notifications.NotificationAdapter;
+import com.example.comp2000cw1.notifications.NotificationEntity;
 
 
+import java.util.ArrayList;
+import java.util.List;
 import java.util.Objects;
 
 public class HomeFragment extends Fragment {
+
+    private RecyclerView recyclerView;
+    private NotificationAdapter adapter;
+    private List<NotificationEntity> notificationList;
+
 
     @Nullable
     @Override
     public View onCreateView(@NonNull LayoutInflater inflater, @Nullable ViewGroup container, @Nullable Bundle savedInstanceState) {
 
-        return inflater.inflate(R.layout.fragment_home, container, false);
+        View view = inflater.inflate(R.layout.fragment_home, container, false);
+
+        recyclerView = view.findViewById(R.id.recycler_view);
+        recyclerView.setLayoutManager(new LinearLayoutManager(getContext()));
+
+        // Initialize the notification list (you can fetch these notifications from your system)
+        notificationList = new ArrayList<>();
+        notificationList.add(new NotificationEntity("New Message"));
+        notificationList.add(new NotificationEntity("App Update"));
+
+        adapter = new NotificationAdapter(notificationList);
+        recyclerView.setAdapter(adapter);
+
+        return view;
     }
 
     @Override
@@ -36,5 +60,7 @@ public class HomeFragment extends Fragment {
             }
         }
     }
+
+
 }
 

@@ -4,7 +4,8 @@
     xmlns:tools="http://schemas.android.com/tools"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
-    tools:context=".ui.home.HomeFragment">
+    tools:context=".ui.home.HomeFragment"
+    tools:ignore="VisualLintBounds">
 
     <RelativeLayout
         android:layout_width="match_parent"
@@ -32,18 +33,16 @@
                     tools:ignore="RtlSymmetry" />
 
 
-
             <Button
                 android:id="@+id/summaryButton"
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
                 android:layout_marginStart="150dp"
-                android:text="@string/holiday_summary"
                 android:background="@color/trans"
+                android:text="@string/holiday_summary"
                 android:textColor="#7C4DFF"
                 android:textSize="15sp"
-                tools:ignore="RtlSymmetry"
-                />
+                tools:ignore="RtlSymmetry,TouchTargetSizeCheck,VisualLintBounds" />
 
 
         </LinearLayout>
@@ -195,69 +194,20 @@
 
         </LinearLayout>
 
-        <androidx.cardview.widget.CardView
-            android:id="@+id/notification_card"
-            android:layout_width="match_parent"
-            android:layout_below="@id/notification_title_container"
-            android:background="@android:color/transparent"
-            android:layout_marginHorizontal="16dp"
-            app:cardCornerRadius="16dp"
-            app:cardElevation="8dp"
-            android:clickable="true"
-            android:focusable="true"
-            android:layout_height="wrap_content">
+       <androidx.recyclerview.widget.RecyclerView
+           android:id="@+id/recycler_view"
+           android:layout_below="@id/notification_title_container"
+           android:layout_width="match_parent"
+           android:layout_height="match_parent">
 
-            <LinearLayout
-                android:id="@+id/notification_card_1"
-                android:layout_width="match_parent"
-                android:layout_height="wrap_content"
-                android:orientation="horizontal"
-                android:layout_below="@id/card_view">
-
-
-                <ImageView
-                    android:layout_width="71dp"
-                    android:layout_height="match_parent"
-                    android:layout_marginStart="10sp"
-                    android:contentDescription="@string/avatar_of_sender"
-                    android:src="@drawable/baseline_account_circle_24_purple" />
-
-                <LinearLayout
-                    android:layout_width="match_parent"
-                    android:layout_height="wrap_content"
-                    android:orientation="vertical">
-                    <TextView
-                        android:id="@+id/notifications_card_text_1"
-                        android:layout_width="wrap_content"
-                        android:layout_height="wrap_content"
-                        android:text="Boss Name Rejected your holiday request."
-                        android:textColor="@color/black"
-                        android:paddingStart="20dp"
-                        android:paddingTop="5dp"
-                        android:textSize="18sp"
-                        tools:ignore="HardcodedText,RtlSymmetry" />
-
-                    <TextView
-                        android:id="@+id/notifications_card_link_1"
-                        android:layout_width="wrap_content"
-                        android:layout_height="wrap_content"
-                        android:paddingStart="20dp"
-                        android:paddingTop="5dp"
-                        android:text="@string/see_more"
-                        android:textColor="#7C4DFF"
-                        android:textSize="18sp"
-                        tools:ignore="RtlSymmetry" />
-                </LinearLayout>
-            </LinearLayout>
-
-        </androidx.cardview.widget.CardView>
+       </androidx.recyclerview.widget.RecyclerView>
 
 
 
         <androidx.cardview.widget.CardView
             android:id="@+id/notification_card2"
             android:layout_width="match_parent"
-            android:layout_below="@id/notification_card"
+            android:layout_below="@id/recycler_view"
             android:background="@android:color/transparent"
             android:layout_marginHorizontal="16dp"
             app:cardCornerRadius="16dp"
@@ -265,7 +215,8 @@
             android:clickable="true"
             android:focusable="true"
             android:layout_marginTop="20dp"
-            android:layout_height="wrap_content">
+            android:layout_height="wrap_content"
+            tools:ignore="VisualLintBounds">
 
             <LinearLayout
                 android:id="@+id/notification_card_2"

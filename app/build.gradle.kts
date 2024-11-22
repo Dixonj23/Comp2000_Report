@@ -8,6 +8,10 @@ android {
     namespace = "com.example.comp2000cw1"
     compileSdk = 34
 
+    viewBinding {
+        enable
+    }
+
     defaultConfig {
         applicationId = "com.example.comp2000report"
         minSdk = 26
@@ -61,11 +65,15 @@ dependencies {
     implementation(libs.ui.tooling.preview)
     implementation(libs.material3)
     implementation(libs.fragment.ktx)
+    implementation(libs.room.common)
+    implementation(libs.room.runtime)
+    implementation(libs.recyclerview)
     testImplementation(libs.junit)
     androidTestImplementation(libs.ext.junit)
     androidTestImplementation(libs.espresso.core)
     androidTestImplementation(platform(libs.compose.bom))
     androidTestImplementation(libs.ui.test.junit4)
+    annotationProcessor(libs.room.compiler)
     debugImplementation(libs.ui.tooling)
     debugImplementation(libs.ui.test.manifest)
 

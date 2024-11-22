@@ -1,10 +1,12 @@
-package com.example.comp2000cw1;
+package com.example.comp2000cw1.notifications;
 import android.app.NotificationChannel;
 import android.app.NotificationManager;
 import android.app.PendingIntent;
 import android.content.Context;
 import android.content.Intent;
 import androidx.core.app.NotificationCompat;
+
+import com.example.comp2000cw1.HomescreenActivity;
 
 public class NotificationHelper {
 
@@ -26,6 +28,12 @@ public class NotificationHelper {
 
     // Method to show a notification
     public static void showNotification(Context context, String title, String content) {
+
+
+        // Save notification to the database
+        
+
+
         // Create an Intent to launch the MainActivity when notification is tapped
         Intent intent = new Intent(context, HomescreenActivity.class);
         PendingIntent pendingIntent = PendingIntent.getActivity(
@@ -33,7 +41,7 @@ public class NotificationHelper {
 
         // Build the notification with dynamic content
         NotificationCompat.Builder builder = new NotificationCompat.Builder(context, CHANNEL_ID)
-                .setSmallIcon(android.R.drawable.ic_dialog_info) // Replace with your app's icon
+                .setSmallIcon(android.R.drawable.ic_dialog_info) // Use app icon
                 .setContentTitle(title) // Use dynamic title
                 .setContentText(content) // Use dynamic content
                 .setPriority(NotificationCompat.PRIORITY_DEFAULT)
