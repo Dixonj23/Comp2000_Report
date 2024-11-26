@@ -30,7 +30,6 @@ public class HomescreenActivity extends AppCompatActivity {
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
 
-
         com.example.comp2000cw1.databinding.ActivityHomescreenBinding binding = ActivityHomescreenBinding.inflate(getLayoutInflater());
         setContentView(binding.getRoot());
 
@@ -43,11 +42,25 @@ public class HomescreenActivity extends AppCompatActivity {
         // Create notification channel
         NotificationHelper.createNotificationChannel(this);
 
-        //
+        /*TODO
+
+        Create SQLite database for notifications
+
+        Access and display notifications in card view on home screen
+
+
+
+        */
+
+
+
+        // Sidebar setup
         DrawerLayout drawerLayout = findViewById(R.id.drawer_layout);
         Toolbar toolbar = findViewById(R.id.toolbar);
         setSupportActionBar(toolbar);
 
+
+        // Sidebar Navigation
         NavController navController = Navigation.findNavController(this, R.id.nav_host_fragment_content_homescreen);
 
         appBarConfiguration = new AppBarConfiguration.Builder(
@@ -60,15 +73,17 @@ public class HomescreenActivity extends AppCompatActivity {
         // Setup Navigation Drawer
         NavigationView navigationView = findViewById(R.id.nav_view);
         NavigationUI.setupWithNavController(navigationView, navController);
-        var menu = navigationView.getMenu();
+        android.view.Menu menu = navigationView.getMenu();
 
         // Setup Bottom Navigation
         BottomNavigationView bottomNavigationView = findViewById(R.id.bottom_navigation);
         NavigationUI.setupWithNavController(bottomNavigationView, navController);
 
-        summaryButton.setOnClickListener(_ -> navController.navigate(R.id.nav_holidays));
+        // Holiday summary button
+        summaryButton.setOnClickListener(view -> navController.navigate(R.id.nav_holidays));
 
 
+        // Display Admin only options
         menu.findItem(R.id.nav_leave).setVisible(Objects.equals(Role, "admin"));
         menu.findItem(R.id.nav_manage).setVisible(Objects.equals(Role, "admin"));
 
