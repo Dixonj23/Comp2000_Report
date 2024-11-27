@@ -6,19 +6,23 @@ import androidx.fragment.app.Fragment;
 import androidx.recyclerview.widget.LinearLayoutManager;
 import androidx.recyclerview.widget.RecyclerView;
 
+import android.util.Log;
 import android.view.LayoutInflater;
 import android.view.View;
 import android.view.ViewGroup;
+import android.widget.Toast;
 
 import com.example.comp2000cw1.R;
 import com.example.comp2000cw1.classes.Employee;
 import com.example.comp2000cw1.classes.RecyclerAdapter;
+import com.example.comp2000cw1.services.EmployeeService;
 
-import java.util.ArrayList;
 import java.util.List;
 
 
 public class EmployeeFragment extends Fragment {
+
+    RecyclerView.Adapter<RecyclerAdapter.ViewHolder> adapter;
 
     @Override
     public View onCreateView(LayoutInflater inflater, ViewGroup container,
@@ -35,15 +39,31 @@ public class EmployeeFragment extends Fragment {
         recyclerView.setLayoutManager(layoutManager);
 
         // Create a list of ItemModel objects
-        List<Employee> employeeList = new ArrayList<>();
-        employeeList.add(new Employee(1, "John Doe", "Lecturer", "Computing"));
-        employeeList.add(new Employee(2, "Jane Doe", "Lecturer", "Computing"));
-        employeeList.add(new Employee(3, "John Smith", "Lecturer", "Computing"));
+        EmployeeService.getAllEmployees(requireContext(), new EmployeeService.EmployeeCallback() {
+            @Override
+            public void onSuccess(List<Employee> employees) {
+                // Handle the list of employees
+
+                // Create the adapter and set the item click listener
+                adapter = new RecyclerAdapter(employees, employee -> {
+                    // Handle item click here (e.g., show a Toast, navigate, etc.)
+                    Toast.makeText(getContext(), "Clicked on: " + employee.getFirstname() + " " + employee.getLastname(), Toast.LENGTH_SHORT).show();
+                });
+
+                recyclerView.setAdapter(adapter);
+            }
+
+            @Override
+            public void onError(Exception error) {
+                // Handle the error (e.g., show error message)
+                Log.e("EmployeeError", "Error retrieving employees: " + error.getMessage());
+            }
+        });
 
 
 
-        RecyclerView.Adapter<RecyclerAdapter.ViewHolder> adapter = new RecyclerAdapter(employeeList);
-        recyclerView.setAdapter(adapter);
+
+
 
         return view;
     }

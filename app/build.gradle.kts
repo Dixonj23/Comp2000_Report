@@ -68,6 +68,10 @@ dependencies {
     implementation(libs.room.common)
     implementation(libs.room.runtime)
     implementation(libs.recyclerview)
+
+    implementation(libs.volley)
+    implementation (libs.gson)
+
     testImplementation(libs.junit)
     androidTestImplementation(libs.ext.junit)
     androidTestImplementation(libs.espresso.core)
@@ -76,5 +80,6 @@ dependencies {
     annotationProcessor(libs.room.compiler)
     debugImplementation(libs.ui.tooling)
     debugImplementation(libs.ui.test.manifest)
+
 
 }

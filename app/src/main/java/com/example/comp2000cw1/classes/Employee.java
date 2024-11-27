@@ -1,37 +1,34 @@
 package com.example.comp2000cw1.classes;
 
+import java.util.Date;
+
 public class Employee {
-        int imageResId;  // Image resource ID
-        String name;    // Title text
-        String jobtitle;
-
-        String department;
-
-        public Employee(int imageResId, String name, String jobtitle, String department){
-            this.imageResId = imageResId;
-            this.name = name;
-            this.jobtitle = jobtitle;
-            this.department = department;
-
-        }
-
-    public int getImageId() {
-        return imageResId;
-    }
-
-    public String getName() {
-        return name;
-    }
-
-    public String getJobtitle() {
-        return jobtitle;
-    }
-
-    public String getDepartment() {
-        return department;
-    }
+    private int id;
+    private String firstname;
+    private String lastname;
+    private String email;
+    private String department;
+    private int salary;
+    private String joiningdate;
 
 
 
-    }
+
+    // Getters and Setters
+    public int getId() { return id; }
+    public void setId(int id) { this.id = id; }
+
+    public String getFirstname() { return firstname; }
+    public void setFirstname(String firstname) { this.firstname = firstname; }
+    public String getLastname() { return lastname; }
+    public void setLastname(String lastname) { this.lastname = lastname; }
+    public String getEmail() { return email; }
+    public void setEmail(String email) { this.email = email;}
+    public String getDepartment() { return department;}
+    public void setDepartment(String department) { this.department = department;}
+    public int getSalary() { return salary;}
+    public void setSalary(int salary) { this.salary = salary;}
+    public String getJoiningdate() { return joiningdate;}
+    public void setJoiningdate(String joiningdate) { this.joiningdate = joiningdate;}
+}
 

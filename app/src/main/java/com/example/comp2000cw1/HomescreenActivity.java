@@ -3,6 +3,13 @@ package com.example.comp2000cw1;
 import android.os.Bundle;
 import android.widget.Button;
 
+import com.android.volley.Request;
+import com.android.volley.RequestQueue;
+import com.android.volley.Response;
+import com.android.volley.VolleyError;
+import com.android.volley.toolbox.StringRequest;
+import com.android.volley.toolbox.Volley;
+import com.example.comp2000cw1.databinding.ActivityHomescreenBinding;
 import com.example.comp2000cw1.notifications.NotificationHelper;
 import com.google.android.material.bottomnavigation.BottomNavigationView;
 import com.google.android.material.navigation.NavigationView;
@@ -15,8 +22,7 @@ import androidx.navigation.ui.NavigationUI;
 import androidx.drawerlayout.widget.DrawerLayout;
 import androidx.appcompat.app.AppCompatActivity;
 
-import com.example.comp2000cw1.databinding.ActivityHomescreenBinding;
-
+import java.util.HashSet;
 import java.util.Objects;
 
 public class HomescreenActivity extends AppCompatActivity {
@@ -31,7 +37,7 @@ public class HomescreenActivity extends AppCompatActivity {
         super.onCreate(savedInstanceState);
 
 
-        com.example.comp2000cw1.databinding.ActivityHomescreenBinding binding = ActivityHomescreenBinding.inflate(getLayoutInflater());
+        ActivityHomescreenBinding binding = ActivityHomescreenBinding.inflate(getLayoutInflater());
         setContentView(binding.getRoot());
 
         summaryButton = findViewById(R.id.summaryButton);
@@ -43,7 +49,7 @@ public class HomescreenActivity extends AppCompatActivity {
         // Create notification channel
         NotificationHelper.createNotificationChannel(this);
 
-        //
+        // Sidebar Layout
         DrawerLayout drawerLayout = findViewById(R.id.drawer_layout);
         Toolbar toolbar = findViewById(R.id.toolbar);
         setSupportActionBar(toolbar);
@@ -71,6 +77,8 @@ public class HomescreenActivity extends AppCompatActivity {
 
         menu.findItem(R.id.nav_leave).setVisible(Objects.equals(Role, "admin"));
         menu.findItem(R.id.nav_manage).setVisible(Objects.equals(Role, "admin"));
+
+
 
     }
 
