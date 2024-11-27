@@ -38,7 +38,7 @@ public class LoginActivity extends AppCompatActivity {
         username = findViewById(R.id.username);
         password = findViewById(R.id.password);
         loginButton = findViewById(R.id.loginButton);
-        loginButton.setOnClickListener(_ -> {
+        loginButton.setOnClickListener(view -> {
             String enteredUsername = username.getText().toString();
             String enteredPassword = password.getText().toString();
 
