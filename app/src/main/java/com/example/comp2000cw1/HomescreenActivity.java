@@ -1,14 +1,9 @@
 package com.example.comp2000cw1;
 
 import android.os.Bundle;
+import android.view.Menu;
 import android.widget.Button;
 
-import com.android.volley.Request;
-import com.android.volley.RequestQueue;
-import com.android.volley.Response;
-import com.android.volley.VolleyError;
-import com.android.volley.toolbox.StringRequest;
-import com.android.volley.toolbox.Volley;
 import com.example.comp2000cw1.databinding.ActivityHomescreenBinding;
 import com.example.comp2000cw1.notifications.NotificationHelper;
 import com.google.android.material.bottomnavigation.BottomNavigationView;
@@ -22,7 +17,6 @@ import androidx.navigation.ui.NavigationUI;
 import androidx.drawerlayout.widget.DrawerLayout;
 import androidx.appcompat.app.AppCompatActivity;
 
-import java.util.HashSet;
 import java.util.Objects;
 
 public class HomescreenActivity extends AppCompatActivity {
@@ -66,13 +60,13 @@ public class HomescreenActivity extends AppCompatActivity {
         // Setup Navigation Drawer
         NavigationView navigationView = findViewById(R.id.nav_view);
         NavigationUI.setupWithNavController(navigationView, navController);
-        var menu = navigationView.getMenu();
+        Menu menu = navigationView.getMenu();
 
         // Setup Bottom Navigation
         BottomNavigationView bottomNavigationView = findViewById(R.id.bottom_navigation);
         NavigationUI.setupWithNavController(bottomNavigationView, navController);
 
-        summaryButton.setOnClickListener(_ -> navController.navigate(R.id.nav_holidays));
+        summaryButton.setOnClickListener(view -> navController.navigate(R.id.nav_holidays));
 
 
         menu.findItem(R.id.nav_leave).setVisible(Objects.equals(Role, "admin"));
