@@ -64,7 +64,7 @@ public class RecyclerAdapter extends RecyclerView.Adapter<RecyclerAdapter.ViewHo
 
 
         // Set the click listener for the CardView in each item
-        holder.cardView.setOnClickListener(_ -> {
+        holder.cardView.setOnClickListener(view -> {
             // Pass the employee object to the listener
             onItemClickListener.onItemClick(currentItem);
         });

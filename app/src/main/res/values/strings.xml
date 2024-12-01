@@ -159,4 +159,8 @@
     <string name="security_amp_privacy"><![CDATA[Security & Privacy]]></string>
     <string name="send_us_a_message">Send us a message</string>
     <string name="title_activity_employee">EmployeeActivity</string>
+    <string name="address_line_1">Address Line 1</string>
+    <string name="address_line_2">Address Line 2</string>
+    <string name="email">Email</string>
+    <string name="joining_date">Joining Date</string>
 </resources>

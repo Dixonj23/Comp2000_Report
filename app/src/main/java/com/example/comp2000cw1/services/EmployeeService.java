@@ -52,18 +52,23 @@ public class EmployeeService {
 
         requestQueue.add(request);
     }
-    public static void getEmployeeById(Context context, int id) {
+    public static void getEmployeeById(Context context, int id, EmployeeCallback callback) {
         initQueue(context);
         String url = BASE_URL + "/employees/get/" + id;
+
         JsonObjectRequest request = new JsonObjectRequest(Request.Method.GET, url, null,
                 response -> {
-                    Employee employee = gson.fromJson(response.toString(), Employee.class);
-                    // onSuccess behavior - Log employee details
-                    Log.d("EmployeeInfo", "Firstname: " + employee.getFirstname() + ", Salary: " + employee.getSalary());
+                    try {
+                        Employee employee = gson.fromJson(response.toString(), Employee.class);
+                        // Pass the employee to the callback
+                        callback.onSuccess(employee);
+                    } catch (Exception e) {
+                        callback.onError(new Exception("Parsing error: " + e.getMessage()));
+                    }
                 },
                 error -> {
-                    // onError behavior - Log the error
-                    Log.e("EmployeeError", "Error retrieving employee by ID: " + error.getMessage());
+                    // Pass the error to the callback
+                    callback.onError(new Exception("Error retrieving employee by ID: " + error.getMessage()));
                 }
         );
         requestQueue.add(request);
@@ -124,7 +129,8 @@ public class EmployeeService {
         }
 
     public interface EmployeeCallback {
-        void onSuccess(List<Employee> employees);
+        void onSuccess(List<Employee> employees); //Handle a list of employees
+        void onSuccess(Employee employee); // Handle a single employee
         void onError(Exception error);
     }
 }

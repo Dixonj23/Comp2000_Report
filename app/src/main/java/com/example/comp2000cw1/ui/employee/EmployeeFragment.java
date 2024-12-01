@@ -2,7 +2,11 @@ package com.example.comp2000cw1.ui.employee;
 
 import android.os.Bundle;
 
+import androidx.annotation.NonNull;
+import androidx.annotation.Nullable;
 import androidx.fragment.app.Fragment;
+import androidx.navigation.NavController;
+import androidx.navigation.Navigation;
 import androidx.recyclerview.widget.LinearLayoutManager;
 import androidx.recyclerview.widget.RecyclerView;
 
@@ -27,8 +31,12 @@ public class EmployeeFragment extends Fragment {
     @Override
     public View onCreateView(LayoutInflater inflater, ViewGroup container,
                              Bundle savedInstanceState) {
+        return inflater.inflate(R.layout.fragment_employee, container, false);
+    }
 
-        View view = inflater.inflate(R.layout.fragment_employee, container, false);
+    @Override
+    public void onViewCreated(@NonNull View view, @Nullable Bundle savedInstanceState) {
+        super.onViewCreated(view, savedInstanceState);
 
         // Initialize RecyclerView
         RecyclerView recyclerView = view.findViewById(R.id.recyclerView);
@@ -48,9 +56,26 @@ public class EmployeeFragment extends Fragment {
                 adapter = new RecyclerAdapter(employees, employee -> {
                     // Handle item click here (e.g., show a Toast, navigate, etc.)
                     Toast.makeText(getContext(), "Clicked on: " + employee.getFirstname() + " " + employee.getLastname(), Toast.LENGTH_SHORT).show();
+
+                    NavController navController = Navigation.findNavController(requireView());
+
+
+                    // Pass arguments using the action class
+                    //FirstFragmentDirections.ActionFirstFragmentToSecondFragment action =
+                    //        FirstFragmentDirections.actionFirstFragmentToSecondFragment(employee.getId());
+                    //navController.navigate(action);
+
+
+                    navController.navigate(R.id.action_employee_to_employee_details);
+
                 });
 
                 recyclerView.setAdapter(adapter);
+            }
+
+            @Override
+            public void onSuccess(Employee employee) {
+                //Handle single Employee
             }
 
             @Override
@@ -59,13 +84,6 @@ public class EmployeeFragment extends Fragment {
                 Log.e("EmployeeError", "Error retrieving employees: " + error.getMessage());
             }
         });
-
-
-
-
-
-
-        return view;
     }
 
 }

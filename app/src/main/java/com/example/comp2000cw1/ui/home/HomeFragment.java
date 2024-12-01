@@ -4,19 +4,16 @@ import android.os.Bundle;
 import android.view.LayoutInflater;
 import android.view.View;
 import android.view.ViewGroup;
+import android.widget.Button;
 
 import androidx.annotation.NonNull;
 import androidx.annotation.Nullable;
 import androidx.fragment.app.Fragment;
+import androidx.navigation.NavController;
+import androidx.navigation.Navigation;
 import androidx.recyclerview.widget.LinearLayoutManager;
 import androidx.recyclerview.widget.RecyclerView;
 
-import com.android.volley.Request;
-import com.android.volley.RequestQueue;
-import com.android.volley.Response;
-import com.android.volley.VolleyError;
-import com.android.volley.toolbox.StringRequest;
-import com.android.volley.toolbox.Volley;
 import com.example.comp2000cw1.HomescreenActivity;
 import com.example.comp2000cw1.R;
 import com.example.comp2000cw1.notifications.NotificationAdapter;
@@ -29,9 +26,7 @@ import java.util.Objects;
 
 public class HomeFragment extends Fragment {
 
-    private RecyclerView recyclerView;
-    private NotificationAdapter adapter;
-    private List<NotificationEntity> notificationList;
+    Button summaryButton;
 
 
     @Nullable
@@ -40,15 +35,15 @@ public class HomeFragment extends Fragment {
 
         View view = inflater.inflate(R.layout.fragment_home, container, false);
 
-        recyclerView = view.findViewById(R.id.recycler_view);
+        RecyclerView recyclerView = view.findViewById(R.id.recycler_view);
         recyclerView.setLayoutManager(new LinearLayoutManager(getContext()));
 
         // Initialize the notification list (you can fetch these notifications from your system)
-        notificationList = new ArrayList<>();
+        List<NotificationEntity> notificationList = new ArrayList<>();
         notificationList.add(new NotificationEntity("New Message"));
         notificationList.add(new NotificationEntity("App Update"));
 
-        adapter = new NotificationAdapter(notificationList);
+        NotificationAdapter adapter = new NotificationAdapter(notificationList);
         recyclerView.setAdapter(adapter);
 
         return view;
@@ -65,6 +60,17 @@ public class HomeFragment extends Fragment {
                 ((HomescreenActivity) getActivity()).setToolbarTitle("Employee");
             }
         }
+    }
+
+
+    @Override
+    public void onViewCreated(@NonNull View view, @Nullable Bundle savedInstanceState) {
+
+        summaryButton = view.findViewById(R.id.summaryButton);
+        NavController navController = Navigation.findNavController(requireView());
+
+        summaryButton.setOnClickListener(v ->
+                navController.navigate(R.id.action_nav_home_to_nav_holidays));
     }
 
 

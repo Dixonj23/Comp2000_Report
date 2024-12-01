@@ -4,6 +4,8 @@ import android.app.NotificationManager;
 import android.app.PendingIntent;
 import android.content.Context;
 import android.content.Intent;
+import android.util.Log;
+
 import androidx.core.app.NotificationCompat;
 
 import com.example.comp2000cw1.HomescreenActivity;
@@ -12,6 +14,24 @@ public class NotificationHelper {
 
     private static final String CHANNEL_ID = "my_channel_id";
     private static final int NOTIFICATION_ID = 1;
+    private static Boolean NotificationsState = true;
+    private static Context context;
+
+    //Method to enable/disable notifications
+    public static void ToggleNotifications() {
+        if (NotificationsState = true){
+            Log.d("SwitchState", "Notifications Off");
+            NotificationsState = false;
+        }
+        else{
+            Log.d("SwitchState", "Notifications On");
+            NotificationsState = true;
+        }
+    }
+
+    public static Boolean getState(Context context) {
+        return NotificationsState;
+    }
 
     // Method to create notification channel
     public static void createNotificationChannel(Context context) {
@@ -49,7 +69,13 @@ public class NotificationHelper {
                 .setAutoCancel(true); // Dismiss the notification when tapped
 
         // Show the notification
-        NotificationManager notificationManager = (NotificationManager) context.getSystemService(Context.NOTIFICATION_SERVICE);
-        notificationManager.notify(NOTIFICATION_ID, builder.build());
+        if (NotificationsState = true){
+            NotificationManager notificationManager = (NotificationManager) context.getSystemService(Context.NOTIFICATION_SERVICE);
+            notificationManager.notify(NOTIFICATION_ID, builder.build());
+        }
+        else {
+            Log.d("NotificationState", "Notifications are disabled");
+        }
+
     }
 }
