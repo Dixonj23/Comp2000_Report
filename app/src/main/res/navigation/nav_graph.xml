@@ -19,12 +19,16 @@
         <action
         android:id="@+id/action_employee_to_employee_details"
         app:destination="@id/nav_employee_details" />
+        <action
+            android:id="@+id/action_employee_to_new_employee"
+            app:destination="@id/nav_new_employee" />
     </fragment>
 
     <fragment
         android:id="@+id/nav_profile"
         android:name="com.example.comp2000cw1.ui.profile.ProfileFragment"
         android:label="Profile" />
+
 
     <fragment
         android:id="@+id/nav_holidays"
@@ -40,6 +44,15 @@
             android:name="employeeId"
             app:argType="integer" />
 
+    </fragment>
+
+    <fragment
+        android:id="@+id/nav_new_employee"
+        android:name="com.example.comp2000cw1.ui.employee.NewEmployeeFragment"
+        android:label="New Employee">
+        <action
+            android:id="@+id/action_new_employee_to_employee"
+            app:destination="@id/nav_manage" />
     </fragment>
 
     <fragment

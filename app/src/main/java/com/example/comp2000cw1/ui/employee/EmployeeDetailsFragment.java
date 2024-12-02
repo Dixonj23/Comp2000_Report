@@ -24,7 +24,7 @@ import java.util.Objects;
 
 
 public class EmployeeDetailsFragment extends Fragment {
-
+    int id = EmployeeFragment.id;
 
     @Override
     public View onCreateView(LayoutInflater inflater, ViewGroup container,
@@ -48,12 +48,13 @@ public class EmployeeDetailsFragment extends Fragment {
 
         toggleButton2.setOnClickListener(arg0 -> {
 
-            if (linearLayout2.getVisibility() == View.VISIBLE) {
-                linearLayout2.setVisibility(View.GONE);
+            if (linearLayout2.getVisibility() == View.GONE) {
+                linearLayout2.setVisibility(View.VISIBLE);
                 toggleButton2.setImageResource(R.drawable.baseline_arrow_upward_24);
 
-            } else {
-                linearLayout2.setVisibility(View.VISIBLE);
+
+            } else if(linearLayout2.getVisibility() == View.VISIBLE) {
+                linearLayout2.setVisibility(View.GONE);
                 toggleButton2.setImageResource(R.drawable.baseline_arrow_downward_24);
             }
 
@@ -61,12 +62,12 @@ public class EmployeeDetailsFragment extends Fragment {
 
         toggleButton3.setOnClickListener(arg0 -> {
 
-            if (linearLayout3.getVisibility() == View.VISIBLE) {
-                linearLayout3.setVisibility(View.GONE);
+            if (linearLayout3.getVisibility() == View.GONE) {
+                linearLayout3.setVisibility(View.VISIBLE);
                 toggleButton3.setImageResource(R.drawable.baseline_arrow_upward_24);
 
-            } else {
-                linearLayout3.setVisibility(View.VISIBLE);
+            } else if(linearLayout3.getVisibility() == View.VISIBLE) {
+                linearLayout3.setVisibility(View.GONE);
                 toggleButton3.setImageResource(R.drawable.baseline_arrow_downward_24);
             }
 
@@ -78,11 +79,11 @@ public class EmployeeDetailsFragment extends Fragment {
         TextInputEditText email = view.findViewById(R.id.employee_email);
         TextInputEditText department = view.findViewById(R.id.employee_department);
         TextInputEditText joindate = view.findViewById(R.id.employee_joindate);
-        TextView salary = view.findViewById(R.id.salary_amount);
+        TextView salary = view.findViewById(R.id.employee_salary);
 
 
 
-        EmployeeService.getEmployeeById(requireContext(), 213, new EmployeeService.EmployeeCallback() {
+        EmployeeService.getEmployeeById(requireContext(), id, new EmployeeService.EmployeeCallback() {
             @Override
             public void onSuccess(List<Employee> employees) {
                 // Handle list of employees (if applicable)
@@ -101,7 +102,7 @@ public class EmployeeDetailsFragment extends Fragment {
                 email.setHint(Eemail);
                 department.setHint(Edepartment);
                 joindate.setHint(Ejoindate);
-                salary.setText(Esalary);
+                salary.setHint(Esalary);
             }
 
             @Override

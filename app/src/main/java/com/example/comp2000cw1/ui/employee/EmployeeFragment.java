@@ -14,6 +14,7 @@ import android.util.Log;
 import android.view.LayoutInflater;
 import android.view.View;
 import android.view.ViewGroup;
+import android.widget.Button;
 import android.widget.Toast;
 
 import com.example.comp2000cw1.R;
@@ -26,6 +27,7 @@ import java.util.List;
 
 public class EmployeeFragment extends Fragment {
 
+    public static int id;
     RecyclerView.Adapter<RecyclerAdapter.ViewHolder> adapter;
 
     @Override
@@ -56,16 +58,8 @@ public class EmployeeFragment extends Fragment {
                 adapter = new RecyclerAdapter(employees, employee -> {
                     // Handle item click here (e.g., show a Toast, navigate, etc.)
                     Toast.makeText(getContext(), "Clicked on: " + employee.getFirstname() + " " + employee.getLastname(), Toast.LENGTH_SHORT).show();
-
+                    id = employee.getId();
                     NavController navController = Navigation.findNavController(requireView());
-
-
-                    // Pass arguments using the action class
-                    //FirstFragmentDirections.ActionFirstFragmentToSecondFragment action =
-                    //        FirstFragmentDirections.actionFirstFragmentToSecondFragment(employee.getId());
-                    //navController.navigate(action);
-
-
                     navController.navigate(R.id.action_employee_to_employee_details);
 
                 });
@@ -84,6 +78,14 @@ public class EmployeeFragment extends Fragment {
                 Log.e("EmployeeError", "Error retrieving employees: " + error.getMessage());
             }
         });
+
+
+        Button addButton = view.findViewById(R.id.new_button);
+        NavController navController = Navigation.findNavController(requireView());
+
+        addButton.setOnClickListener(v ->
+                navController.navigate(R.id.action_employee_to_new_employee));
+
     }
 
 }

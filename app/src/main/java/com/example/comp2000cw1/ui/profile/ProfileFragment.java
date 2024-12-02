@@ -49,13 +49,13 @@ public class ProfileFragment extends Fragment {
 
 
         toggleButton2.setOnClickListener(arg0 -> {
-
-            if (linearLayout2.getVisibility() == View.VISIBLE) {
-                linearLayout2.setVisibility(View.GONE);
+            if (linearLayout2.getVisibility() == View.GONE) {
+                linearLayout2.setVisibility(View.VISIBLE);
                 toggleButton2.setImageResource(R.drawable.baseline_arrow_upward_24);
 
-            } else {
-                linearLayout2.setVisibility(View.VISIBLE);
+
+            } else if(linearLayout2.getVisibility() == View.VISIBLE) {
+                linearLayout2.setVisibility(View.GONE);
                 toggleButton2.setImageResource(R.drawable.baseline_arrow_downward_24);
             }
 
@@ -63,13 +63,13 @@ public class ProfileFragment extends Fragment {
 
         toggleButton3.setOnClickListener(arg0 -> {
 
-            if (linearLayout3.getVisibility() == View.VISIBLE) {
-                linearLayout3.setVisibility(View.GONE);
+            if (linearLayout3.getVisibility() == View.GONE) {
+                linearLayout3.setVisibility(View.VISIBLE);
                 toggleButton3.setImageResource(R.drawable.baseline_arrow_upward_24);
 
-            } else {
-                linearLayout3.setVisibility(View.VISIBLE);
-                toggleButton3.setImageResource(R.drawable.baseline_arrow_downward_24);
+            } else if(linearLayout3.getVisibility() == View.VISIBLE) {
+            linearLayout3.setVisibility(View.GONE);
+            toggleButton3.setImageResource(R.drawable.baseline_arrow_downward_24);
             }
 
         });
@@ -80,7 +80,7 @@ public class ProfileFragment extends Fragment {
         TextInputEditText email = view.findViewById(R.id.employee_email);
         TextInputEditText department = view.findViewById(R.id.employee_department);
         TextInputEditText joindate = view.findViewById(R.id.employee_joindate);
-        TextView salary = view.findViewById(R.id.employee_salary);
+        TextView salary = view.findViewById(R.id.salary_amount);
 
 
 
@@ -103,7 +103,7 @@ public class ProfileFragment extends Fragment {
                 email.setHint(Eemail);
                 department.setHint(Edepartment);
                 joindate.setHint(Ejoindate);
-                salary.setHint(Esalary);
+                salary.setText(Esalary);
             }
 
             @Override

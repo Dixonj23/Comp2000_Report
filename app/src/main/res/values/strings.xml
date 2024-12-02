@@ -163,4 +163,10 @@
     <string name="address_line_2">Address Line 2</string>
     <string name="email">Email</string>
     <string name="joining_date">Joining Date</string>
+    <string name="employees">Employees</string>
+    <string name="New">New</string>
+    <string name="optional">Optional</string>
+    <string name="required">Required</string>
+    <string name="employee_id">Employee ID</string>
+    <string name="create">Create</string>
 </resources>

@@ -11,7 +11,15 @@ public class Employee {
     private int salary;
     private String joiningdate;
 
-
+    public Employee(int id, String firstname, String lastname, String email, String department, int salary, String joiningdate) {
+        this.id = id;
+        this.firstname = firstname;
+        this.lastname = lastname;
+        this.email = email;
+        this.department = department;
+        this.salary = salary;
+        this.joiningdate = joiningdate;
+    }
 
 
     // Getters and Setters
