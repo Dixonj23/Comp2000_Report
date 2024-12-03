@@ -10,13 +10,17 @@ import android.util.Log;
 import android.view.LayoutInflater;
 import android.view.View;
 import android.view.ViewGroup;
+import android.widget.Button;
 import android.widget.ImageButton;
 import android.widget.LinearLayout;
 import android.widget.TextView;
+import android.widget.Toast;
 
 import com.example.comp2000cw1.R;
 import com.example.comp2000cw1.classes.Employee;
 import com.example.comp2000cw1.services.EmployeeService;
+import com.example.comp2000cw1.users.User;
+import com.example.comp2000cw1.users.UserDatabaseHelper;
 import com.google.android.material.textfield.TextInputEditText;
 
 import java.util.List;
@@ -88,7 +92,6 @@ public class EmployeeDetailsFragment extends Fragment {
             public void onSuccess(List<Employee> employees) {
                 // Handle list of employees (if applicable)
             }
-
             @Override
             public void onSuccess(Employee employee) {
                 String Ename = employee.getFirstname() + " " + employee.getLastname();
@@ -104,10 +107,37 @@ public class EmployeeDetailsFragment extends Fragment {
                 joindate.setHint(Ejoindate);
                 salary.setHint(Esalary);
             }
-
+            @Override
+            public void onSuccess(String message) {}
+            @Override
+            public void onError(String errorMessage) {}
             @Override
             public void onError(Exception error) {
                 Log.e("EmployeeError", Objects.requireNonNull(error.getMessage()));
+            }
+        });
+
+
+
+
+        //Delete Employee Button
+        Button deleteButton = view.findViewById(R.id.delete_button);
+        deleteButton.setOnClickListener(v -> {
+
+            //Delete selected employee
+            EmployeeService.deleteEmployee(requireContext(), id);
+
+            //Delete user account attached to selected employee
+            try (UserDatabaseHelper databaseHelper = new UserDatabaseHelper(requireContext())) {
+                User todelete = databaseHelper.getUserByEmployeeId(id);
+                boolean success = databaseHelper.deleteUser(todelete.getUsername());
+                if (success) {
+                    Toast.makeText(requireContext(),
+                            "Data added", Toast.LENGTH_SHORT).show();
+                } else {
+                    Toast.makeText(requireContext(),
+                            "Data not added", Toast.LENGTH_SHORT).show();
+                }
             }
         });
 

@@ -32,8 +32,6 @@ public class HomescreenActivity extends AppCompatActivity {
         ActivityHomescreenBinding binding = ActivityHomescreenBinding.inflate(getLayoutInflater());
         setContentView(binding.getRoot());
 
-
-
         toolbar = findViewById(R.id.toolbar);
         setSupportActionBar(toolbar);
 

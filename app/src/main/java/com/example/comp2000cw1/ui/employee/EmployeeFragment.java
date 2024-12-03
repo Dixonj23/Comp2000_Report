@@ -71,7 +71,10 @@ public class EmployeeFragment extends Fragment {
             public void onSuccess(Employee employee) {
                 //Handle single Employee
             }
-
+            @Override
+            public void onSuccess(String message) {}
+            @Override
+            public void onError(String errorMessage) {}
             @Override
             public void onError(Exception error) {
                 // Handle the error (e.g., show error message)

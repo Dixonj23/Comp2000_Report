@@ -10,11 +10,17 @@ import android.content.pm.PackageManager;
 import android.content.Intent;
 import android.os.Build;
 import android.os.Bundle;
+import android.util.Log;
 import android.widget.Button;
 import android.widget.EditText;
 import android.widget.Toast;
 
 import com.example.comp2000cw1.notifications.NotificationHelper;
+import com.example.comp2000cw1.users.User;
+import com.example.comp2000cw1.users.UserDatabaseHelper;
+
+import java.util.List;
+import java.util.Objects;
 
 
 public class LoginActivity extends AppCompatActivity {
@@ -22,6 +28,7 @@ public class LoginActivity extends AppCompatActivity {
     EditText password;
     Button loginButton;
     static String Role;
+    public static User foundUser;
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
@@ -34,6 +41,13 @@ public class LoginActivity extends AppCompatActivity {
             }
         }
 
+
+        UserDatabaseHelper databaseHelper = new UserDatabaseHelper(this);
+        List<User> data = databaseHelper.getAllUsers();
+
+        Log.d("SQLdata", data.toString());
+
+
         setContentView(R.layout.activity_login);
         username = findViewById(R.id.username);
         password = findViewById(R.id.password);
@@ -42,24 +56,49 @@ public class LoginActivity extends AppCompatActivity {
             String enteredUsername = username.getText().toString();
             String enteredPassword = password.getText().toString();
 
-            if (enteredUsername.equals("user") && enteredPassword.equals("1234")) {
-                Role = "user";
-                NotificationHelper.showNotification(LoginActivity.this, "Employee Login", "Success");
-                Toast.makeText(LoginActivity.this, "Login Successful!", Toast.LENGTH_SHORT).show();
-            } else if (enteredUsername.equals("admin") && enteredPassword.equals("1234")) {
-                Role = "admin";
-                NotificationHelper.showNotification(LoginActivity.this, "Admin Login", "Success");
-                Toast.makeText(LoginActivity.this, "Login Successful!", Toast.LENGTH_SHORT).show();
+
+            foundUser = databaseHelper.getUserByUsername(enteredUsername);
+
+            if (foundUser != null) {
+                Log.d("Test", "Employee id = " + foundUser.getEmployeeID());
+
+                System.out.println("Username: " + foundUser.getUsername());
+                if (enteredPassword.equals(foundUser.getPassword()) && Objects.equals(foundUser.getRole(), "Admin")) {
+                    Role = "admin";
+                    NotificationHelper.showNotification(LoginActivity.this, "Admin Login", "Success");
+                    Toast.makeText(LoginActivity.this, "Login Successful!", Toast.LENGTH_SHORT).show();
+
+                }else if (enteredPassword.equals(foundUser.getPassword()) && Objects.equals(foundUser.getRole(), "User")) {
+                    Role = "user";
+                    NotificationHelper.showNotification(LoginActivity.this, "User Login", "Success");
+                    Toast.makeText(LoginActivity.this, "Login Successful!", Toast.LENGTH_SHORT).show();
+
+                }else {
+                    NotificationHelper.showNotification(LoginActivity.this, "Failed Login Attempt", "Please try again");
+                    Toast.makeText(LoginActivity.this, "Login Failed!", Toast.LENGTH_SHORT).show();
+                    return; // Exit the method if login fails
+                    }
+
             } else {
-                NotificationHelper.showNotification(LoginActivity.this, "Failed Login Attempt", "Please try again");
-                Toast.makeText(LoginActivity.this, "Login Failed!", Toast.LENGTH_SHORT).show();
-                return; // Exit the method if login fails
+                //Safety default admin account
+                if (enteredUsername.equals("admin") && enteredPassword.equals("1234")){
+                    Role = "admin";
+                    NotificationHelper.showNotification(LoginActivity.this, "Admin Login", "Success");
+                    Toast.makeText(LoginActivity.this, "Login Successful!", Toast.LENGTH_SHORT).show();
+                } else{
+                    System.out.println("User not found.");
+                }
             }
+
+
+
 
             // Proceed to the next activity after a successful login
             Intent intent = new Intent(LoginActivity.this, HomescreenActivity.class);
             intent.putExtra("Role", Role); // Pass the role to the next activity
             startActivity(intent);
+
+
         });
     }
 

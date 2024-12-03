@@ -501,6 +501,48 @@
             </androidx.cardview.widget.CardView>
 
 
+            <androidx.cardview.widget.CardView
+                android:id="@+id/buttons"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_below="@id/emergency_info"
+                android:layout_marginHorizontal="16dp"
+                android:layout_marginVertical="10dp"
+                app:cardCornerRadius="16dp"
+                app:cardElevation="2dp">
+
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="match_parent"
+                    android:orientation="horizontal"
+                    android:gravity="center"
+                    android:layout_margin="10dp">
+
+                    <Button
+                        android:id="@+id/delete_button"
+                        android:layout_width="100dp"
+                        android:layout_height="wrap_content"
+                        android:text="@string/delete"
+                        android:layout_marginEnd="40dp"
+                        android:backgroundTint="@color/red"
+                        tools:ignore="ButtonStyle" />
+
+                    <Button
+                        android:id="@+id/edit_button"
+                        android:layout_width="100dp"
+                        android:layout_height="wrap_content"
+                        android:text="@string/edit"
+                        android:layout_marginStart="40dp"
+                        android:backgroundTint="@color/purple"
+                        tools:ignore="ButtonStyle" />
+                </LinearLayout>
+
+
+
+
+            </androidx.cardview.widget.CardView>
+
+
         </RelativeLayout>
 
 

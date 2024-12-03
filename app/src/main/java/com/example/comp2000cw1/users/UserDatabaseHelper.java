@@ -14,6 +14,7 @@ public class UserDatabaseHelper extends SQLiteOpenHelper {
     public static final String USERS = "users";
     public static final String USERNAME = "username";
     public static final String PASSWORD = "password";
+    public static final String ROLE = "role";
     public static final String ID = "userid";
     public static final String EMPLOYEEID = "employeeid";
 
@@ -24,7 +25,7 @@ public class UserDatabaseHelper extends SQLiteOpenHelper {
     @Override
     public void onCreate(SQLiteDatabase db) {
         String createTable =
-                "CREATE TABLE " + USERS + " (" + ID + " INTEGER PRIMARY KEY AUTOINCREMENT, " + USERNAME + " TEXT, " + PASSWORD + " TEXT, " + EMPLOYEEID + " INTEGER)";
+                "CREATE TABLE " + USERS + " (" + ID + " INTEGER PRIMARY KEY AUTOINCREMENT, " + USERNAME + " TEXT, " + PASSWORD + " TEXT, " + ROLE + " TEXT, " + EMPLOYEEID + " INTEGER)";
         db.execSQL(createTable);
     }
 
@@ -40,6 +41,7 @@ public class UserDatabaseHelper extends SQLiteOpenHelper {
         ContentValues cv = new ContentValues();
         cv.put(USERNAME, dataModel.getUsername());
         cv.put(PASSWORD, dataModel.getPassword());
+        cv.put(ROLE, dataModel.getRole());
         cv.put(EMPLOYEEID, dataModel.getEmployeeID());
 
         long result = db.insert(USERS, null, cv);
@@ -56,8 +58,9 @@ public class UserDatabaseHelper extends SQLiteOpenHelper {
                 int id = cursor.getInt(0);
                 String username = cursor.getString(1);
                 String password = cursor.getString(2);
-                int employeeid = cursor.getInt(3);
-                User dataModel = new User(id, username, password, employeeid);
+                String role = cursor.getString(3);
+                int employeeid = cursor.getInt(4);
+                User dataModel = new User(username, password, role, employeeid);
                 outputList.add(dataModel);
             } while (cursor.moveToNext());
         }
@@ -65,5 +68,60 @@ public class UserDatabaseHelper extends SQLiteOpenHelper {
         db.close();
         return outputList;
 
+    }
+
+    public User getUserByUsername(String username) {
+        User user = null;
+        SQLiteDatabase db = this.getReadableDatabase();
+
+        // Query to select a user by username
+        String query = "SELECT * FROM " + USERS + " WHERE username = ?";
+        Cursor cursor = db.rawQuery(query, new String[]{username});
+
+        if (cursor.moveToFirst()) {
+            int id = cursor.getInt(0);
+            String userName = cursor.getString(1);
+            String password = cursor.getString(2);
+            String role = cursor.getString(3);
+            int employeeId = cursor.getInt(4);
+            user = new User(userName, password, role, employeeId);
+        }
+
+        // Close cursor and database
+        cursor.close();
+        db.close();
+
+        return user;
+    }
+
+    public User getUserByEmployeeId(int EmployeeID) {
+        User user = null;
+        SQLiteDatabase db = this.getReadableDatabase();
+
+        // Query to select a user by username
+        String query = "SELECT * FROM " + USERS + " WHERE employeeid = ?";
+        Cursor cursor = db.rawQuery(query, new String[]{String.valueOf(EmployeeID)});
+
+        if (cursor.moveToFirst()) {
+            int id = cursor.getInt(0);
+            String userName = cursor.getString(1);
+            String password = cursor.getString(2);
+            String role = cursor.getString(3);
+            int employeeId = cursor.getInt(4);
+            user = new User(userName, password, role, employeeId);
+        }
+
+        // Close cursor and database
+        cursor.close();
+        db.close();
+
+        return user;
+    }
+
+    public boolean deleteUser(String username){
+        SQLiteDatabase db = this.getWritableDatabase();
+        String query = "DELETE FROM " + USERS + " WHERE " + USERNAME + " = '" + username + "'";
+        Cursor cursor = db.rawQuery(query, null);
+        return !cursor.moveToFirst();
     }
 }

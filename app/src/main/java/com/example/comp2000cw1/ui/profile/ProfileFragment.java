@@ -13,6 +13,7 @@ import androidx.annotation.Nullable;
 import androidx.annotation.NonNull;
 import androidx.fragment.app.Fragment;
 
+import com.example.comp2000cw1.LoginActivity;
 import com.example.comp2000cw1.R;
 import com.example.comp2000cw1.classes.Employee;
 import com.example.comp2000cw1.services.EmployeeService;
@@ -82,9 +83,7 @@ public class ProfileFragment extends Fragment {
         TextInputEditText joindate = view.findViewById(R.id.employee_joindate);
         TextView salary = view.findViewById(R.id.salary_amount);
 
-
-
-        EmployeeService.getEmployeeById(requireContext(), 213, new EmployeeService.EmployeeCallback() {
+        EmployeeService.getEmployeeById(requireContext(), LoginActivity.foundUser.getEmployeeID(), new EmployeeService.EmployeeCallback() {
             @Override
             public void onSuccess(List<Employee> employees) {
                 // Handle list of employees (if applicable)
@@ -105,7 +104,10 @@ public class ProfileFragment extends Fragment {
                 joindate.setHint(Ejoindate);
                 salary.setText(Esalary);
             }
-
+            @Override
+            public void onSuccess(String message) {}
+            @Override
+            public void onError(String errorMessage) {}
             @Override
             public void onError(Exception error) {
                 Log.e("EmployeeError", Objects.requireNonNull(error.getMessage()));

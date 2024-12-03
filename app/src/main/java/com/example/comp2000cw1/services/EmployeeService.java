@@ -73,7 +73,7 @@ public class EmployeeService {
         );
         requestQueue.add(request);
     }
-    public static void addEmployee(Context context, Employee employee) {
+    public static void addEmployee(Context context, Employee employee,  EmployeeCallback callback) {
         initQueue(context);
         String url = BASE_URL + "/employees/add";
         try {
@@ -83,15 +83,20 @@ public class EmployeeService {
                         // onSuccess behavior - Log the success message from the API response
                         String message = response.optString("message", "Employee added successfully");
                         Log.d("EmployeeService", message);
+                        callback.onSuccess(employee);
                     },
                     error -> {
                         // onError behavior - Log the error
-                        Log.e("EmployeeError", "Error adding employee: " + error.getMessage());
+                        String errorMessage = "Error adding employee: " + error.getMessage();
+                        Log.e("EmployeeError", errorMessage);
+                        callback.onError(errorMessage);
                     }
             );
             requestQueue.add(request);
         } catch (JSONException e) {
-            Log.e("EmployeeError", "Invalid JSON format: " + e.getMessage());
+            String errorMessage = "Invalid JSON format: " + e.getMessage();
+            Log.e("EmployeeError", errorMessage);
+            callback.onError(errorMessage);
         }
 
     }
@@ -131,6 +136,8 @@ public class EmployeeService {
     public interface EmployeeCallback {
         void onSuccess(List<Employee> employees); //Handle a list of employees
         void onSuccess(Employee employee); // Handle a single employee
+        void onSuccess(String message); // Called when the request is successful
+        void onError(String errorMessage); // Called when the request fails
         void onError(Exception error);
     }
 }

@@ -169,4 +169,6 @@
     <string name="required">Required</string>
     <string name="employee_id">Employee ID</string>
     <string name="create">Create</string>
+    <string name="delete">Delete</string>
+    <string name="edit">Edit</string>
 </resources>

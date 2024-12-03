@@ -15,7 +15,7 @@ public class NotificationHelper {
     private static final String CHANNEL_ID = "my_channel_id";
     private static final int NOTIFICATION_ID = 1;
     private static Boolean NotificationsState = true;
-    private static Context context;
+    public static Context context;
 
     //Method to enable/disable notifications
     public static void ToggleNotifications() {
