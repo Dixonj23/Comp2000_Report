@@ -108,9 +108,13 @@ public class EmployeeService {
             JsonObjectRequest request = new JsonObjectRequest(Request.Method.PUT, url, jsonRequest,
                     response -> {
                         //function for response
+                        String message = response.optString("message", "Employee updated successfully");
+                        Log.d("EmployeeService", message);
                     },
                     error -> {
                         // error handling
+                        String errorMessage = "Error updating employee: " + error.getMessage();
+                        Log.e("EmployeeError", errorMessage);
                     }
             );
             requestQueue.add(request);

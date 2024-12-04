@@ -42,6 +42,7 @@
 
             </ImageButton>
 
+            <!-->Employee Info</!-->
             <androidx.cardview.widget.CardView
                 android:id="@+id/employee_details"
                 android:layout_width="match_parent"
@@ -199,11 +200,181 @@
 
             </androidx.cardview.widget.CardView>
 
+            <!-->Account Info</!-->
+            <androidx.cardview.widget.CardView
+                android:id="@+id/account_info"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_below="@id/employee_details"
+                android:layout_marginHorizontal="16dp"
+                android:layout_marginVertical="10dp"
+                app:cardCornerRadius="16dp"
+                app:cardElevation="2dp">
+
+
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="match_parent"
+                    android:orientation="vertical"
+                    android:padding="16dp">
+
+                    <LinearLayout
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:orientation="horizontal">
+
+                        <TextView
+                            android:layout_width="0dp"
+                            android:layout_height="wrap_content"
+                            android:layout_weight="1"
+                            android:padding="5sp"
+                            android:text="@string/account_details"
+                            android:textColor="@color/black"
+                            android:textSize="20sp"
+                            android:textStyle="bold" />
+
+                        <ImageButton
+                            android:id="@+id/more4"
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:layout_gravity="center"
+                            android:background="@color/trans"
+                            android:contentDescription="@string/more"
+                            android:padding="5dp"
+                            android:src="@drawable/baseline_arrow_downward_24"
+                            tools:ignore="TouchTargetSizeCheck,DuplicateSpeakableTextCheck" />
+
+                    </LinearLayout>
+
+                    <!-- Line Separator -->
+                    <View
+                        android:layout_width="match_parent"
+                        android:layout_height="1dp"
+                        android:layout_marginTop="8dp"
+                        android:layout_marginBottom="8dp"
+                        android:background="#DDDDDD" />
+
+                    <LinearLayout
+                        android:id="@+id/account_details"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:orientation="vertical"
+                        android:visibility="gone">
+
+
+                        <LinearLayout
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:orientation="horizontal"
+                            tools:ignore="UselessParent">
+
+                            <TextView
+                                android:layout_width="0dp"
+                                android:layout_height="wrap_content"
+                                android:layout_weight="1"
+                                android:padding="5sp"
+                                android:text="@string/username"
+                                android:textColor="@color/black"
+                                android:textSize="20sp" />
+
+                            <com.google.android.material.textfield.TextInputEditText
+                                android:id="@+id/username"
+                                android:layout_width="wrap_content"
+                                android:layout_height="wrap_content"
+                                android:layout_marginStart="20dp"
+                                android:hint="@string/value"
+                                android:maxWidth="200dp" />
+
+                        </LinearLayout>
+
+                        <LinearLayout
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:orientation="horizontal"
+                            tools:ignore="UselessParent">
+
+                            <TextView
+                                android:layout_width="0dp"
+                                android:layout_height="wrap_content"
+                                android:layout_weight="1"
+                                android:padding="5sp"
+                                android:text="@string/password"
+                                android:textColor="@color/black"
+                                android:textSize="20sp" />
+
+                            <com.google.android.material.textfield.TextInputEditText
+                                android:id="@+id/password"
+                                android:layout_width="wrap_content"
+                                android:layout_height="wrap_content"
+                                android:layout_marginStart="20dp"
+                                android:hint="@string/value"
+                                android:maxWidth="200dp" />
+
+                        </LinearLayout>
+
+                        <LinearLayout
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:orientation="horizontal"
+                            tools:ignore="UselessParent">
+
+                            <TextView
+                                android:layout_width="0dp"
+                                android:layout_height="wrap_content"
+                                android:layout_weight="1"
+                                android:padding="5sp"
+                                android:text="@string/role"
+                                android:textColor="@color/black"
+                                android:textSize="20sp" />
+
+                            <com.google.android.material.textfield.TextInputEditText
+                                android:id="@+id/user_role"
+                                android:layout_width="wrap_content"
+                                android:layout_height="wrap_content"
+                                android:hint="@string/value"
+                                android:maxWidth="200dp" />
+
+                        </LinearLayout>
+
+                        <LinearLayout
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:orientation="horizontal"
+                            tools:ignore="UselessParent">
+
+                            <TextView
+                                android:layout_width="0dp"
+                                android:layout_height="wrap_content"
+                                android:layout_weight="1"
+                                android:padding="5sp"
+                                android:text="@string/employee_id"
+                                android:textColor="@color/black"
+                                android:textSize="20sp" />
+
+                            <com.google.android.material.textfield.TextInputEditText
+                                android:id="@+id/employeeid"
+                                android:layout_width="wrap_content"
+                                android:layout_height="wrap_content"
+                                android:hint="@string/value"
+                                android:maxWidth="200dp" />
+
+                        </LinearLayout>
+
+
+                    </LinearLayout>
+
+
+                </LinearLayout>
+
+
+            </androidx.cardview.widget.CardView>
+
+            <!-->Contact Info</!-->
             <androidx.cardview.widget.CardView
                 android:id="@+id/address_info"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:layout_below="@id/employee_details"
+                android:layout_below="@id/account_info"
                 android:layout_marginHorizontal="16dp"
                 android:layout_marginTop="10dp"
                 app:cardCornerRadius="16dp"
@@ -360,6 +531,7 @@
 
             </androidx.cardview.widget.CardView>
 
+            <!-->Emergency Contact</!-->
             <androidx.cardview.widget.CardView
                 android:id="@+id/emergency_info"
                 android:layout_width="match_parent"
@@ -500,7 +672,7 @@
 
             </androidx.cardview.widget.CardView>
 
-
+            <!-->Buttons</!-->
             <androidx.cardview.widget.CardView
                 android:id="@+id/buttons"
                 android:layout_width="match_parent"
@@ -534,7 +706,7 @@
                         android:text="@string/edit"
                         android:layout_marginStart="40dp"
                         android:backgroundTint="@color/purple"
-                        tools:ignore="ButtonStyle" />
+                        tools:ignore="ButtonStyle,TooManyViews" />
                 </LinearLayout>
 
 

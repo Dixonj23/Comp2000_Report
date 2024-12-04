@@ -9,7 +9,7 @@ public class Employee {
     private String lastname;
     private String email;
     private String department;
-    private String salary;
+    private Float salary;
     private String joiningdate;
 
 
@@ -25,8 +25,8 @@ public class Employee {
     public void setEmail(String email) { this.email = email;}
     public String getDepartment() { return department;}
     public void setDepartment(String department) { this.department = department;}
-    public String getSalary() { return salary;}
-    public void setSalary(String salary) { this.salary = salary;}
+    public Float getSalary() { return salary;}
+    public void setSalary(Float salary) { this.salary = salary;}
     public String getJoiningdate() { return joiningdate;}
     public void setJoiningdate(String joiningdate) { this.joiningdate = joiningdate;}
     public int getLeaves() {return leaves;}

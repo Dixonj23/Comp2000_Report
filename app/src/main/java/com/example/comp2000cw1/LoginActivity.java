@@ -15,10 +15,15 @@ import android.widget.Button;
 import android.widget.EditText;
 import android.widget.Toast;
 
+import com.example.comp2000cw1.classes.Employee;
 import com.example.comp2000cw1.notifications.NotificationHelper;
+import com.example.comp2000cw1.services.EmployeeService;
 import com.example.comp2000cw1.users.User;
 import com.example.comp2000cw1.users.UserDatabaseHelper;
 
+import java.time.LocalDate;
+import java.time.format.DateTimeFormatter;
+import java.time.temporal.ChronoUnit;
 import java.util.List;
 import java.util.Objects;
 
@@ -44,8 +49,8 @@ public class LoginActivity extends AppCompatActivity {
 
         UserDatabaseHelper databaseHelper = new UserDatabaseHelper(this);
         List<User> data = databaseHelper.getAllUsers();
-
         Log.d("SQLdata", data.toString());
+
 
 
         setContentView(R.layout.activity_login);
@@ -90,6 +95,50 @@ public class LoginActivity extends AppCompatActivity {
                 }
             }
 
+            //Auto increment salary
+           /* EmployeeService.getEmployeeById(this, foundUser.getEmployeeID(), new EmployeeService.EmployeeCallback() {
+                @Override
+                public void onSuccess(List<Employee> employees) {}
+                @Override
+                public void onSuccess(Employee employee) {
+                    String date1 = employee.getJoiningdate();
+
+                    LocalDate currentDate = LocalDate.now();
+                    DateTimeFormatter formatter = DateTimeFormatter.ofPattern("yyyy-MM-dd");
+                    String date2 = currentDate.format(formatter);
+
+                    // Parse the strings into LocalDate objects
+                    LocalDate startDate = LocalDate.parse(date1, formatter);
+                    LocalDate endDate = LocalDate.parse(date2, formatter);
+
+                    // Calculate the number of years between the dates
+                    long yearsBetween = ChronoUnit.YEARS.between(startDate, endDate);
+
+
+                    double currentSalary = employee.getSalary(); //Starting salary
+                    double annualIncreaseRate = 0.05; // 5% increase per year
+                    int years = (int) yearsBetween;
+                    // Calculate the increased salary
+
+                    double newSalary = currentSalary * Math.pow((1 + annualIncreaseRate), years);
+                    Employee salary = new Employee();
+                    salary.setFirstname(employee.getFirstname());
+                    salary.setLastname(employee.getLastname());
+                    salary.setDepartment(employee.getDepartment());
+                    salary.setEmail(employee.getEmail());
+                    salary.setJoiningdate(employee.getJoiningdate());
+                    salary.setSalary((float) newSalary);
+                    EmployeeService.updateEmployee(LoginActivity.this, employee.getId(), salary);
+                }
+                @Override
+                public void onSuccess(String message) {}
+                @Override
+                public void onError(String errorMessage) {}
+                @Override
+                public void onError(Exception error) {}
+            });
+
+            */
 
 
 
@@ -100,6 +149,12 @@ public class LoginActivity extends AppCompatActivity {
 
 
         });
+
+
+
+
+
+
     }
 
 
