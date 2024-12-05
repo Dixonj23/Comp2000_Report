@@ -2,6 +2,7 @@ package com.example.comp2000cw1;
 
 import android.os.Bundle;
 import android.view.Menu;
+import android.widget.TextView;
 
 import com.example.comp2000cw1.databinding.ActivityHomescreenBinding;
 import com.example.comp2000cw1.notifications.NotificationHelper;
@@ -76,6 +77,10 @@ public class HomescreenActivity extends AppCompatActivity {
 
         }
 
+        TextView username = findViewById(R.id.username);
+        if (LoginActivity.foundUser != null){
+            username.setText(LoginActivity.foundUser.getUsername());
+        }
 
 
 

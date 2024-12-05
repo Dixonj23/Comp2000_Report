@@ -1,14 +1,19 @@
 package com.example.comp2000cw1.notifications;
+import static com.example.comp2000cw1.LoginActivity.foundUser;
+
 import android.app.NotificationChannel;
 import android.app.NotificationManager;
 import android.app.PendingIntent;
 import android.content.Context;
 import android.content.Intent;
 import android.util.Log;
+import android.widget.Toast;
 
 import androidx.core.app.NotificationCompat;
 
 import com.example.comp2000cw1.HomescreenActivity;
+import com.example.comp2000cw1.users.User;
+import com.example.comp2000cw1.users.UserDatabaseHelper;
 
 public class NotificationHelper {
 
@@ -18,20 +23,62 @@ public class NotificationHelper {
     public static Context context;
 
     //Method to enable/disable notifications
-    public static void ToggleNotifications() {
-        if (NotificationsState = true){
+    public static void ToggleNotifications(Context context) {
+        if (foundUser.getNotifications() == 1){
             Log.d("SwitchState", "Notifications Off");
-            NotificationsState = false;
+
+
+            User updated = new User(
+                    foundUser.getUsername(),
+                    foundUser.getPassword(),
+                    foundUser.getRole(),
+                    0,
+                    foundUser.getEmployeeID()
+
+            );
+
+
+            //update user notifications preference
+            try (UserDatabaseHelper databaseHelper = new UserDatabaseHelper(context)) {
+                boolean success = databaseHelper.updateUser(updated);
+                if (success) {
+                    Toast.makeText(context,
+                            "user updated", Toast.LENGTH_SHORT).show();
+                } else {
+                    Toast.makeText(context,
+                            "user not updated", Toast.LENGTH_SHORT).show();
+                }
+            }
+
         }
         else{
             Log.d("SwitchState", "Notifications On");
-            NotificationsState = true;
+            //update user notifications preference
+            User updated = new User(
+                    foundUser.getUsername(),
+                    foundUser.getPassword(),
+                    foundUser.getRole(),
+                    1,
+                    foundUser.getEmployeeID()
+
+            );
+
+
+            //update user notifications preference
+            try (UserDatabaseHelper databaseHelper = new UserDatabaseHelper(context)) {
+                boolean success = databaseHelper.updateUser(updated);
+                if (success) {
+                    Toast.makeText(context,
+                            "user updated", Toast.LENGTH_SHORT).show();
+                } else {
+                    Toast.makeText(context,
+                            "user not updated", Toast.LENGTH_SHORT).show();
+                }
+            }
+
         }
     }
 
-    public static Boolean getState(Context context) {
-        return NotificationsState;
-    }
 
     // Method to create notification channel
     public static void createNotificationChannel(Context context) {
@@ -49,11 +96,6 @@ public class NotificationHelper {
     // Method to show a notification
     public static void showNotification(Context context, String title, String content) {
 
-
-        // Save notification to the database
-        
-
-
         // Create an Intent to launch the MainActivity when notification is tapped
         Intent intent = new Intent(context, HomescreenActivity.class);
         PendingIntent pendingIntent = PendingIntent.getActivity(
@@ -69,7 +111,7 @@ public class NotificationHelper {
                 .setAutoCancel(true); // Dismiss the notification when tapped
 
         // Show the notification
-        if (NotificationsState = true){
+        if (foundUser == null || foundUser.getNotifications() == 1){
             NotificationManager notificationManager = (NotificationManager) context.getSystemService(Context.NOTIFICATION_SERVICE);
             notificationManager.notify(NOTIFICATION_ID, builder.build());
         }

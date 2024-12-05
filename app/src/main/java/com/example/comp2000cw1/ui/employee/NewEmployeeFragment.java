@@ -47,7 +47,7 @@ public class NewEmployeeFragment extends Fragment {
         cancelButton.setOnClickListener(v ->
                 navController.navigate(R.id.action_new_employee_to_employee));
 
-
+        //Get employee data
         TextInputEditText name = view.findViewById(R.id.employee_name);
         TextInputEditText email = view.findViewById(R.id.employee_email);
         TextInputEditText department = view.findViewById(R.id.employee_department);
@@ -76,12 +76,8 @@ public class NewEmployeeFragment extends Fragment {
                 joindate = Objects.requireNonNull(joiningdate.getText()).toString();
             }
 
-
-
             //Get salary
             String salary = "1000.00";
-            String role = "Admin";
-
 
 
             Employee newemployee = new Employee();
@@ -110,6 +106,15 @@ public class NewEmployeeFragment extends Fragment {
                 public void onError(Exception error) {}
             });
 
+
+
+
+            //get user data
+            TextInputEditText username = view.findViewById(R.id.username);
+            TextInputEditText password = view.findViewById(R.id.password);
+            TextInputEditText role = view.findViewById(R.id.role);
+
+
             EmployeeService.getAllEmployees(requireContext(), new EmployeeService.EmployeeCallback(){
 
                 @Override
@@ -121,9 +126,10 @@ public class NewEmployeeFragment extends Fragment {
 
                             //Create attached user account using default values
                             User data = new User(
-                                    employee.getLastname() + employee.getFirstname(),
-                                    "1234",
-                                    role,
+                                    Objects.requireNonNull(username.getText()).toString(),
+                                    Objects.requireNonNull(password.getText()).toString(),
+                                    Objects.requireNonNull(role.getText()).toString(),
+                                    1,
                                     employee.getId()
                             );
                             try (UserDatabaseHelper databaseHelper = new UserDatabaseHelper(requireContext())) {
@@ -131,7 +137,7 @@ public class NewEmployeeFragment extends Fragment {
                                 if (success) {
                                     Toast.makeText(requireContext(),
                                             "Data added", Toast.LENGTH_SHORT).show();
-                                    Log.d("Test", "Employee id = " + data.getEmployeeID());
+                                    Log.d("Test", "New Employee id = " + data.getEmployeeID());
                                 } else {
                                     Toast.makeText(requireContext(),
                                             "Data not added", Toast.LENGTH_SHORT).show();

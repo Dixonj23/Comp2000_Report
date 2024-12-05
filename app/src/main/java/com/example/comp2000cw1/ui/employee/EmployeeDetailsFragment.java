@@ -114,6 +114,7 @@ public class EmployeeDetailsFragment extends Fragment {
         TextInputEditText employeeid = view.findViewById(R.id.employeeid);
 
         /*
+        // Other info text fields
         TextInputEditText addressline1 = view.findViewById(R.id.employee_joindate);
         TextInputEditText addressline2 = view.findViewById(R.id.employee_salary);
         TextInputEditText postalcode = view.findViewById(R.id.employee_name);
@@ -178,14 +179,17 @@ public class EmployeeDetailsFragment extends Fragment {
                     //Delete user account attached to selected employee
                     try (UserDatabaseHelper databaseHelper = new UserDatabaseHelper(requireContext())) {
                         User todelete = databaseHelper.getUserByEmployeeId(id);
-                        boolean success = databaseHelper.deleteUser(todelete.getUsername());
-                        if (success) {
-                            Toast.makeText(requireContext(),
-                                    "Data added", Toast.LENGTH_SHORT).show();
-                        } else {
-                            Toast.makeText(requireContext(),
-                                    "Data not added", Toast.LENGTH_SHORT).show();
+                        if (todelete != null){
+                            boolean success = databaseHelper.deleteUser(todelete.getUsername());
+                            if (success) {
+                                Toast.makeText(requireContext(),
+                                        "Data added", Toast.LENGTH_SHORT).show();
+                            } else {
+                                Toast.makeText(requireContext(),
+                                        "Data not added", Toast.LENGTH_SHORT).show();
+                            }
                         }
+
                     }
                 });
 

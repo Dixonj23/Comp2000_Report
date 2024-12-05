@@ -173,4 +173,5 @@
     <string name="edit">Edit</string>
     <string name="role">Role</string>
     <string name="account_details">Account Details</string>
+    <string name="_30_days">30 Days</string>
 </resources>
